@@ -1,10 +1,10 @@
-# How to setup postgres cluster
-## Install postgresql server
+# Background
 > master: node1, slave: node2,node3 
 
-### Install
+# Install
 > in all nodes
 
+## install from source
      export Ver=9.5.x  
      #get source from http://www.postgresql.org/download/  
      tar zxvf postgresql-$Ver.tar.gz 
@@ -13,6 +13,7 @@
      make 
      make install 
 
+## initialize
      adduser postgres
      cat > /home/postgres/.bashrc <<EOF
      export PATH=/usr/local/pgsql/bin:$PATH
@@ -24,12 +25,13 @@
      chown -R postgres /var/log/pgsql
      ln -s /mnt/nfs/volume/postgres /var/data/pgsql/archive
      
-### configure
+# configure
 > in node1
 
     su - postgres
     /usr/local/pgsql/bin/initdb -D /data/pgsql/data --encoding=SQL_ASCII --no-locale
 
+## access control
     cat > /var/data/pgsql/data/pg_hba.conf <<EOF
     local all postgres peer
     host all postgres ${node1} password
@@ -42,6 +44,7 @@
     host replication postgres ${node3} password
     EOF
 
+## db config
     cat > /var/data/pgsql/data/postgresql.conf <<EOF
     external_pid_file = '/var/run/pgsql.pid'
     listen_addresses = '${node1},${node2},${node3}'
