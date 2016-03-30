@@ -68,6 +68,7 @@
     log_disconnections = on
     log_hostname = on
     log_statement = 'mod'
+    pgpool.pg_ctl = '/usr/local/pgsql/bin/pg_ctl' 
 
     shared_buffers= 1024MB  
     checkpoint_segments= 10 
